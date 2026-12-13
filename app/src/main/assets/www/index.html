@@ -30,7 +30,7 @@
 <path class="eye" d="M90 96 q11 -16 22 0" stroke="#7fe8ff" stroke-width="6" fill="none" stroke-linecap="round"/><path class="eye" d="M128 96 q11 -16 22 0" stroke="#7fe8ff" stroke-width="6" fill="none" stroke-linecap="round"/>
 <ellipse class="mouth" cx="120" cy="110" rx="9" ry="3" fill="#7fe8ff"/></g></g></svg>
 <div class="t-name">استاد شمشیر اسلم<small>AI Engineering Teacher</small></div><div class="muted" id="tVoice">آواز چیک ہو رہی ہے…</div></div>
-<div class="board-card"><select id="tLesson" aria-label="سبق"></select><div id="board" class="board">سبق منتخب کریں اور ▶ دبائیں۔</div><div class="pscreen"><div class="scr-top"><i></i><i></i><i></i><span>عملی اسکرین — Practical</span></div><canvas id="pc" width="640" height="300"></canvas></div><div id="scr" class="scr" hidden><div class="scr-top"><i></i><i></i><i></i><span>main.py — اسکرین</span></div><pre id="scrCode"></pre><div id="scrOut" class="scr-out"></div><button class="small-btn" id="scrOpen" type="button">لیب میں کھولیں ↗</button></div><div class="t-prog"><i id="tBar"></i></div>
+<div class="board-card"><select id="tLesson" aria-label="سبق"></select><div id="board" class="board">سبق منتخب کریں اور ▶ دبائیں۔</div><div class="pcw" id="pcw"><div class="pcw-top"><i></i><i></i><i></i><span>ADN Studio — کمپیوٹر اسکرین</span></div><div class="pcw-bar"><button id="bFolder" type="button">📁 New Folder</button><button id="bFile" type="button">📄 New File</button><button id="bRun" type="button">▶ Run</button></div><div class="pcw-main"><div class="pcw-tree" id="fsTree"></div><div class="pcw-ed"><div class="pcw-tab" id="edTab">—</div><pre id="edCode"></pre></div></div><div class="pcw-term" id="term"></div><div class="pcw-cur" id="cur"></div></div><button class="small-btn" id="scrOpen" type="button">لیب میں کھولیں ↗</button><div class="t-prog"><i id="tBar"></i></div>
 <div class="t-ctrl"><button class="small-btn" id="tPrev">⏮ پچھلا</button><button class="primary" id="tPlay">▶ شروع</button><button class="small-btn" id="tNext">اگلا ⏭</button></div>
 <div id="tAnswer" class="bubble bot" hidden></div>
 <form id="tAsk" class="ask-row"><input id="tInput" placeholder="استاد سے سوال پوچھیں…" autocomplete="off"><button type="button" id="tMic" class="small-btn" hidden>🎤</button><button class="primary" type="submit">پوچھیں</button></form></div></div></section>
@@ -45,6 +45,6 @@ for number in range(1, 6):
 <section id="quiz" class="page"><div class="section-head"><div><span class="eyebrow">TEST YOUR KNOWLEDGE</span><h2>اپنی سمجھ جانچیں</h2><p>ہر سوال کا ایک درست جواب منتخب کریں۔</p></div></div><div id="quizBox" class="quiz-card"></div></section>
 </main><footer><b>Ai engineering ADN Academy</b><span>علم • مشق • تخلیق</span><small>تعلیمی ورژن 1.0</small></footer>
 <script src="app.js"></script>
-<script src="practical.js"></script>
+<script src="projects.js"></script><script src="studio.js"></script>
 <script src="teacher.js"></script>
 </body></html>
