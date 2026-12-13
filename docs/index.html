@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a35"><meta name="description" content="Ai engineering ADN Academy — اردو میں AI Engineering سیکھیں اور عملی مشق کریں۔">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<title>Ai engineering ADN Academy</title>
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="logo">ADN<span>AI</span></div><div><strong>Ai engineering ADN Academy</strong><small>مصنوعی ذہانت کی عملی تعلیم</small></div></div><button id="installBtn" class="install hidden">ایپ انسٹال کریں</button></header>
+<main>
+<section class="hero"><div><span class="eyebrow">ZERO TO AI ENGINEER</span><h1>اردو میں سیکھیں، خود بنا کر دیکھیں۔</h1><p>Python، Machine Learning، Generative AI اور AI Agents — قدم بہ قدم، عملی مثالوں کے ساتھ۔</p><div class="hero-actions"><button class="primary" data-go="courses">سیکھنا شروع کریں</button><button class="ghost" data-go="lab">کوڈنگ لیب کھولیں</button></div></div><div class="hero-art"><div class="orb">✦<b>AI</b></div><div class="orbit o1"></div><div class="orbit o2"></div></div></section>
+<section class="stats"><div><b id="progressPct">0%</b><span>کورس مکمل</span></div><div><b id="doneCount">0</b><span>مکمل اسباق</span></div><div><b>12</b><span>سیکھنے کے مراحل</span></div><div><b>∞</b><span>عملی تجربہ</span></div></section>
+<nav class="tabs" aria-label="مرکزی مینیو"><button class="tab active" data-tab="home">ہوم</button><button class="tab" data-tab="courses">کورسز</button><button class="tab" data-tab="lab">Python لیب</button><button class="tab" data-tab="teacher">AI استاد</button><button class="tab" data-tab="quiz">کوئز</button></nav>
+<section id="home" class="page active"><div class="section-head"><div><span class="eyebrow">YOUR LEARNING PATH</span><h2>آپ کا تعلیمی سفر</h2></div><span class="pill">ابتدائی سے ایڈوانس</span></div><div id="courseGrid" class="course-grid"></div><div class="tip"><span>💡</span><div><b>آج کا مشورہ</b><p>روزانہ 30 منٹ سیکھیں اور کم از کم ایک چھوٹی کوڈنگ مشق ضرور کریں۔</p></div></div></section>
+<section id="courses" class="page"><div class="section-head"><div><span class="eyebrow">COMPLETE CURRICULUM</span><h2>مکمل نصاب</h2><p>ہر مرحلے میں سبق، مثال، مشق اور چھوٹا پروجیکٹ موجود ہے۔</p></div></div><div id="moduleList" class="module-list"></div></section>
+<section id="lesson" class="page"><button class="back" data-go="courses">← تمام کورسز</button><article id="lessonContent" class="lesson-card"></article></section>
+<section id="lab" class="page"><div class="section-head"><div><span class="eyebrow">HANDS-ON PRACTICE</span><h2>Python عملی لیب</h2><p>کوڈ لکھیں، Run دبائیں اور نتیجہ دیکھیں۔</p></div><span id="pyStatus" class="pill">Python لوڈ نہیں ہوا</span></div><div class="lab-layout"><div class="editor-card"><div class="editor-top"><span>main.py</span><button id="resetCode" class="small-btn">مثال بحال کریں</button></div><textarea id="codeEditor" spellcheck="false" dir="ltr" aria-label="Python code">name = "ADN Academy"
+print("Assalam-o-Alaikum!")
+print("Welcome to", name)
+
+# Apna code yahan likhein
+for number in range(1, 6):
+    print("AI lesson", number)</textarea><div class="run-row"><button id="runCode" class="primary">▶ کوڈ چلائیں</button><span class="muted">Python براہِ راست ایپ کے اندر چلے گا</span></div></div><div class="output-card"><div class="editor-top"><span>Output / نتیجہ</span><button id="clearOutput" class="small-btn">صاف کریں</button></div><pre id="output" dir="ltr">آپ کا نتیجہ یہاں ظاہر ہوگا۔</pre></div></div><div class="tip"><span>🔒</span><div><b>محفوظ کوڈنگ</b><p>یہ لیب براؤزر میں Python چلاتی ہے۔ اسے ذاتی معلومات، پاس ورڈ یا غیر محفوظ کوڈ کے لیے استعمال نہ کریں۔ پہلی بار Python لوڈ کرنے کے لیے انٹرنیٹ درکار ہے۔</p></div></div></section>
+<section id="teacher" class="page"><div class="section-head"><div><span class="eyebrow">LEARN WITH GUIDANCE</span><h2>آپ کا اردو AI استاد</h2><p>سوال لکھیں؛ استاد بنیادی تصورات اور عام غلطیوں کی وضاحت کرے گا۔</p></div></div><div class="chat-card"><div id="chatMessages" class="chat-messages"><div class="bubble bot">السلام علیکم! میں آپ کا تعلیمی معاون ہوں۔ Python، Machine Learning یا AI کے بارے میں سوال پوچھیں۔</div></div><form id="askForm" class="ask-row"><input id="askInput" placeholder="مثلاً Python میں variable کیا ہوتا ہے؟" autocomplete="off"><button class="primary" type="submit">پوچھیں</button></form><details class="ai-config"><summary>آن لائن AI استاد منسلک کریں</summary><p class="muted">اپنے محفوظ HTTPS AI backend کا Base URL درج کریں۔ API key موبائل ایپ میں نہ رکھیں؛ اسے سرور پر محفوظ رکھیں۔</p><div class="ask-row"><input id="aiEndpoint" type="url" placeholder="https://your-ai-server.example.com" dir="ltr"><button id="saveAiConfig" class="primary" type="button">محفوظ کریں</button></div><p id="aiConfigStatus" class="muted tiny">URL خالی ہے؛ بنیادی آف لائن معاون دستیاب ہے۔</p></details><p class="muted tiny">اسباق اور progress آف لائن محفوظ رہتے ہیں۔ مکمل AI گفتگو کے لیے انٹرنیٹ اور اپنا HTTPS AI backend درکار ہے۔</p></div></section>
+<section id="quiz" class="page"><div class="section-head"><div><span class="eyebrow">TEST YOUR KNOWLEDGE</span><h2>اپنی سمجھ جانچیں</h2><p>ہر سوال کا ایک درست جواب منتخب کریں۔</p></div></div><div id="quizBox" class="quiz-card"></div></section>
+</main><footer><b>Ai engineering ADN Academy</b><span>علم • مشق • تخلیق</span><small>تعلیمی ورژن 1.0</small></footer>
+<script src="app.js"></script>
+</body></html>
