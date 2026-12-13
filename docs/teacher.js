@@ -10,7 +10,7 @@ $$('tVoice').textContent=voice?'اردو آواز تیار ✓':'اردو آوا
 pick();if(synth)synth.onvoiceschanged=pick;
 function build(i){const m=modules[i],l=lessons[i],s=[];
 const code=/print\(|=|def /.test(l.example)&&/[a-z]\(/i.test(l.example)&&l.example.includes('\n');
-s.push({h:'آج کا سبق',b:m[0],say:'السلام علیکم! آج کا سبق ہے: '+m[0]+'۔'});
+s.push({h:'آج کا سبق',b:m[0],say:'السلام علیکم! میں آپ کا AI استاد، شمشیر اسلم ہوں۔ آج کا سبق ہے: '+m[0]+'۔'});
 s.push({h:'تعارف',b:l.intro,say:l.intro});
 l.points.forEach((p,k)=>s.push({h:'نکتہ '+(k+1)+' / '+l.points.length,b:p,say:'نکتہ نمبر '+(k+1)+'۔ '+p}));
 s.push({h:'مثال',b:l.example,pre:code,say:code?'اب بورڈ پر دی گئی مثال غور سے دیکھیں اور اسے Python لیب میں خود چلا کر دیکھیں۔':'اب ایک مثال دیکھیں۔ '+l.example});
