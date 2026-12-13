@@ -11,10 +11,29 @@
 <main>
 <section class="hero"><div><span class="eyebrow">ZERO TO AI ENGINEER</span><h1>اردو میں سیکھیں، خود بنا کر دیکھیں۔</h1><p>Python، Machine Learning، Generative AI اور AI Agents — قدم بہ قدم، عملی مثالوں کے ساتھ۔</p><div class="hero-actions"><button class="primary" data-go="courses">سیکھنا شروع کریں</button><button class="ghost" data-go="lab">کوڈنگ لیب کھولیں</button></div></div><div class="hero-art"><div class="orb">✦<b>AI</b></div><div class="orbit o1"></div><div class="orbit o2"></div></div></section>
 <section class="stats"><div><b id="progressPct">0%</b><span>کورس مکمل</span></div><div><b id="doneCount">0</b><span>مکمل اسباق</span></div><div><b>12</b><span>سیکھنے کے مراحل</span></div><div><b>∞</b><span>عملی تجربہ</span></div></section>
-<nav class="tabs" aria-label="مرکزی مینیو"><button class="tab active" data-tab="home">ہوم</button><button class="tab" data-tab="courses">کورسز</button><button class="tab" data-tab="lab">Python لیب</button><button class="tab" data-tab="teacher">AI استاد</button><button class="tab" data-tab="quiz">کوئز</button></nav>
+<nav class="tabs" aria-label="مرکزی مینیو"><button class="tab active" data-tab="home">ہوم</button><button class="tab" data-tab="courses">کورسز</button><button class="tab" data-tab="class">👩‍🏫 کلاس</button><button class="tab" data-tab="lab">Python لیب</button><button class="tab" data-tab="teacher">AI استاد</button><button class="tab" data-tab="quiz">کوئز</button></nav>
 <section id="home" class="page active"><div class="section-head"><div><span class="eyebrow">YOUR LEARNING PATH</span><h2>آپ کا تعلیمی سفر</h2></div><span class="pill">ابتدائی سے ایڈوانس</span></div><div id="courseGrid" class="course-grid"></div><div class="tip"><span>💡</span><div><b>آج کا مشورہ</b><p>روزانہ 30 منٹ سیکھیں اور کم از کم ایک چھوٹی کوڈنگ مشق ضرور کریں۔</p></div></div></section>
 <section id="courses" class="page"><div class="section-head"><div><span class="eyebrow">COMPLETE CURRICULUM</span><h2>مکمل نصاب</h2><p>ہر مرحلے میں سبق، مثال، مشق اور چھوٹا پروجیکٹ موجود ہے۔</p></div></div><div id="moduleList" class="module-list"></div></section>
 <section id="lesson" class="page"><button class="back" data-go="courses">← تمام کورسز</button><article id="lessonContent" class="lesson-card"></article></section>
+<section id="class" class="page"><div class="section-head"><div><span class="eyebrow">LIVE CLASSROOM</span><h2>AI استاد کی کلاس</h2><p>سبق منتخب کریں اور شروع دبائیں؛ استاد بول کر پڑھائے گا اور بورڈ پر دکھائے گا۔</p></div></div>
+<div class="class-wrap"><div class="teacher-stage"><svg id="robot" viewBox="0 0 240 310" aria-label="AI استاد">
+<defs><linearGradient id="hd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9cdf5"/></linearGradient><linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf2ff"/><stop offset="1" stop-color="#8fb0ea"/></linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#9ff3ff"/><stop offset="1" stop-color="#2a7bff" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="120" cy="290" rx="95" ry="14" fill="#3b8bff" opacity=".35"/><ellipse cx="120" cy="290" rx="60" ry="8" fill="#7fe8ff" opacity=".5"/>
+<g class="bot-all">
+<path d="M66 172 Q120 150 174 172 L164 262 Q120 284 76 262Z" fill="url(#bd)"/>
+<circle class="chest" cx="120" cy="212" r="26" fill="url(#gl)"/><circle cx="120" cy="212" r="9" fill="#8ff0ff"/>
+<rect x="38" y="176" width="26" height="70" rx="13" fill="#dbe8ff" transform="rotate(14 51 176)"/>
+<g class="arm"><rect x="176" y="172" width="26" height="62" rx="13" fill="#dbe8ff" transform="rotate(-48 189 176)"/><circle cx="226" cy="146" r="12" fill="#f2f7ff"/></g>
+<rect x="104" y="146" width="32" height="30" rx="10" fill="#8fb0ea"/>
+<g class="head"><circle cx="54" cy="92" r="15" fill="#cfe0ff"/><circle cx="186" cy="92" r="15" fill="#cfe0ff"/><path d="M62 70 Q120 6 178 70" stroke="#cfe0ff" stroke-width="7" fill="none"/>
+<rect x="62" y="40" width="116" height="106" rx="50" fill="url(#hd)"/><rect x="74" y="60" width="92" height="64" rx="30" fill="#050a18"/>
+<path class="eye" d="M90 96 q11 -16 22 0" stroke="#7fe8ff" stroke-width="6" fill="none" stroke-linecap="round"/><path class="eye" d="M128 96 q11 -16 22 0" stroke="#7fe8ff" stroke-width="6" fill="none" stroke-linecap="round"/>
+<ellipse class="mouth" cx="120" cy="110" rx="9" ry="3" fill="#7fe8ff"/></g></g></svg>
+<div class="muted" id="tVoice">آواز چیک ہو رہی ہے…</div></div>
+<div class="board-card"><select id="tLesson" aria-label="سبق"></select><div id="board" class="board">سبق منتخب کریں اور ▶ دبائیں۔</div><div class="t-prog"><i id="tBar"></i></div>
+<div class="t-ctrl"><button class="small-btn" id="tPrev">⏮ پچھلا</button><button class="primary" id="tPlay">▶ شروع</button><button class="small-btn" id="tNext">اگلا ⏭</button></div>
+<div id="tAnswer" class="bubble bot" hidden></div>
+<form id="tAsk" class="ask-row"><input id="tInput" placeholder="استاد سے سوال پوچھیں…" autocomplete="off"><button type="button" id="tMic" class="small-btn" hidden>🎤</button><button class="primary" type="submit">پوچھیں</button></form></div></div></section>
 <section id="lab" class="page"><div class="section-head"><div><span class="eyebrow">HANDS-ON PRACTICE</span><h2>Python عملی لیب</h2><p>کوڈ لکھیں، Run دبائیں اور نتیجہ دیکھیں۔</p></div><span id="pyStatus" class="pill">Python لوڈ نہیں ہوا</span></div><div class="lab-layout"><div class="editor-card"><div class="editor-top"><span>main.py</span><button id="resetCode" class="small-btn">مثال بحال کریں</button></div><textarea id="codeEditor" spellcheck="false" dir="ltr" aria-label="Python code">name = "ADN Academy"
 print("Assalam-o-Alaikum!")
 print("Welcome to", name)
@@ -26,4 +45,5 @@ for number in range(1, 6):
 <section id="quiz" class="page"><div class="section-head"><div><span class="eyebrow">TEST YOUR KNOWLEDGE</span><h2>اپنی سمجھ جانچیں</h2><p>ہر سوال کا ایک درست جواب منتخب کریں۔</p></div></div><div id="quizBox" class="quiz-card"></div></section>
 </main><footer><b>Ai engineering ADN Academy</b><span>علم • مشق • تخلیق</span><small>تعلیمی ورژن 1.0</small></footer>
 <script src="app.js"></script>
+<script src="teacher.js"></script>
 </body></html>
