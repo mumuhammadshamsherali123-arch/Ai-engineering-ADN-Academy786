@@ -36,10 +36,11 @@ s.push({h:'مثال',b:l.example,pre:code,say:code?'اب بورڈ پر دی گئ
 if(DEMOS[i])s.push({h:'اسکرین پر عملی مثال',b:'کوڈ اسکرین پر لکھا جا رہا ہے',demo:DEMOS[i],say:'اب میں اسکرین پر یہ کوڈ لکھ کر چلاتا ہوں۔ غور سے دیکھیں۔'});
 s.push({h:'آپ کی مشق',b:l.task,say:'اب آپ کی مشق۔ '+l.task});
 s.push({h:'سوال؟',b:'کیا سبق سمجھ آیا؟ نیچے سوال لکھیں یا بولیں۔',say:'یہ سبق مکمل ہوا۔ اگر کوئی سوال ہو تو نیچے لکھ کر یا بول کر پوچھ لیں۔ شاباش!'});
+s.forEach((x,j)=>{x.sc=j<2?{k:0,n:1}:j<2+l.points.length?{k:j-2,n:l.points.length}:j>=s.length-2?{k:0,n:1}:{k:99,n:1};});
 return s;}
 function show(n){const s=steps[n];if(!s)return;finishAll();board.innerHTML=`<span class="eyebrow">${esc(s.h)} ✍️</span>${s.pre?'<pre id="bw"></pre>':'<p id="bw"></p>'}`;
 const sc=$$('scr');sc.hidden=!s.demo;if(s.demo){curDemo=s.demo;$$('scrCode').textContent=s.demo;$$('scrOut').textContent='';}
-typeInto('b',$$('bw'),s.b,9000);$$('tBar').style.width=Math.round((n+1)/steps.length*100)+'%';}
+typeInto('b',$$('bw'),s.b,9000);if(window.PRAC)PRAC.show(+sel.value,s.sc||{k:0,n:1});$$('tBar').style.width=Math.round((n+1)/steps.length*100)+'%';}
 function load(){stop();steps=build(+sel.value);si=0;show(0);ans.hidden=true;}
 const API=(localStorage.getItem('adn_ai_endpoint')||'https://adn-academy-api.onrender.com').replace(/\/$/,'');
 let cur=null,curFin=null,bad=0,lastErr='';const cache=new Map();const player=new Audio();player.preload='auto';
