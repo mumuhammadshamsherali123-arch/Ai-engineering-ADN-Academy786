@@ -19,12 +19,19 @@ s.push({h:'سوال؟',b:'کیا سبق سمجھ آیا؟ نیچے سوال لک
 return s;}
 function show(n){const s=steps[n];if(!s)return;board.innerHTML=`<span class="eyebrow">${esc(s.h)}</span>${s.pre?'<pre>'+esc(s.b)+'</pre>':'<p>'+esc(s.b)+'</p>'}`;$$('tBar').style.width=Math.round((n+1)/steps.length*100)+'%';}
 function load(){stop();steps=build(+sel.value);si=0;show(0);ans.hidden=true;}
-function say(text){return new Promise(res=>{bot.classList.add('talk');let d=false;const fin=()=>{if(d)return;d=true;bot.classList.remove('talk');res();};
-if(voice&&synth){const u=new SpeechSynthesisUtterance(text);u.voice=voice;u.lang=voice.lang;u.rate=.88;u.onend=fin;u.onerror=fin;synth.speak(u);}else setTimeout(fin,Math.max(1800,text.length*75));});}
+const API=(localStorage.getItem('adn_ai_endpoint')||'https://adn-academy-api.onrender.com').replace(/\/$/,'');
+let cur=null,curFin=null,bad=0;const cache=new Map();
+function getAudio(text){if(Date.now()<bad)return Promise.resolve(null);if(cache.has(text))return cache.get(text);
+const p=(async()=>{for(let a=0;a<2;a++){try{const c=new AbortController();const to=setTimeout(()=>c.abort(),45000);const r=await fetch(API+'/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text}),signal:c.signal});clearTimeout(to);if(r.ok)return URL.createObjectURL(await r.blob());if(r.status!==429&&r.status!==502)break;}catch(e){}await new Promise(r=>setTimeout(r,4000));}bad=Date.now()+60000;cache.delete(text);return null;})();cache.set(text,p);return p;}
+function prefetch(n){if(steps[n])getAudio(steps[n].say);}
+function say(text){return new Promise(async res=>{let d=false;const fin=()=>{if(d)return;d=true;curFin=null;cur=null;bot.classList.remove('talk');res();};curFin=fin;
+$$('tVoice').textContent='استاد تیار ہو رہا ہے…';const u=await getAudio(text);if(d)return;
+if(u){$$('tVoice').textContent='آواز: Gemini AI ✓';bot.classList.add('talk');cur=new Audio(u);cur.onended=fin;cur.onerror=fin;cur.play().catch(fin);return;}
+pick();bot.classList.add('talk');if(voice&&synth){const s=new SpeechSynthesisUtterance(text);s.voice=voice;s.lang=voice.lang;s.rate=.88;s.onend=fin;s.onerror=fin;synth.speak(s);}else setTimeout(fin,Math.max(1800,text.length*75));});}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function stop(){run=false;tok++;if(synth)synth.cancel();bot.classList.remove('talk');playB.textContent='▶ شروع';}
+function stop(){run=false;tok++;if(synth)synth.cancel();if(cur){try{cur.pause()}catch(e){}}if(curFin)curFin();bot.classList.remove('talk');playB.textContent='▶ شروع';}
 async function play(){if(run)return;if(!steps.length)load();if(si>=steps.length){si=0;}run=true;const t=++tok;playB.textContent='⏸ روکیں';
-while(run&&t===tok&&si<steps.length){show(si);await say(steps[si].say);if(!run||t!==tok)return;si++;await wait(600);}
+while(run&&t===tok&&si<steps.length){show(si);prefetch(si+1);await say(steps[si].say);if(!run||t!==tok)return;si++;await wait(600);}
 if(run&&t===tok){run=false;playB.textContent='▶ دوبارہ';si=steps.length-1;let i=+sel.value;if(!completed.includes(i)){completed.push(i);localStorage.setItem('adn_done',JSON.stringify(completed));updateProgress();renderCards();}}}
 function jump(n){const was=run;stop();si=Math.max(0,Math.min(steps.length-1,n));show(si);if(was)play();}
 playB.onclick=()=>run?stop():play();
