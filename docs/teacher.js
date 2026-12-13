@@ -19,12 +19,13 @@ s.push({h:'آج کا سبق',b:m[0],say:'السلام علیکم! میں آپ ک
 s.push({h:'تعارف',b:l.intro,say:l.intro});
 l.points.forEach((p,k)=>s.push({h:'نکتہ '+(k+1)+' / '+l.points.length,b:p,say:'نکتہ نمبر '+(k+1)+'۔ '+p}));
 s.push({h:'مثال',b:l.example,pre:code,say:code?'اب بورڈ پر دی گئی مثال غور سے دیکھیں اور اسے Python لیب میں خود چلا کر دیکھیں۔':'اب ایک مثال دیکھیں۔ '+l.example});
-const P=window.PROJECTS&&window.PROJECTS[i];if(P){s.push({h:'عملی کام',b:'اب ہم کمپیوٹر پر عملی طور پر بناتے ہیں: '+P.title,act:[],up:0,say:'اب سب سے مزے کا حصہ۔ اسکرین پر دیکھیں، ہم کمپیوٹر کھول کر اس سبق کا ایک چھوٹا پروجیکٹ بناتے ہیں: '+P.title+'۔ آپ بھی ساتھ ساتھ یہی کر سکتے ہیں۔'});P.beats.forEach((bt,k)=>s.push({h:'عملی: '+P.title+' ('+(k+1)+'/'+P.beats.length+')',b:bt.b,say:bt.say,act:bt.acts,up:k}));}
 s.push({h:'آپ کی مشق',b:l.task,say:'اب آپ کی مشق۔ '+l.task});
 s.push({h:'سوال؟',b:'کیا سبق سمجھ آیا؟ نیچے سوال لکھیں یا بولیں۔',say:'یہ سبق مکمل ہوا۔ اگر کوئی سوال ہو تو نیچے لکھ کر یا بول کر پوچھ لیں۔ شاباش!'});
+const P=window.PROJECTS&&window.PROJECTS[i];if(P){const TS=s.slice(1,s.length-2),B=P.beats;if(B.length>=TS.length){TS.forEach((st,t)=>{const a=Math.floor(t*B.length/TS.length),b=Math.floor((t+1)*B.length/TS.length);if(b>a)st.bt=B.slice(a,b);});}else{B.forEach((bt,b)=>{const t=B.length>1?Math.round(b*(TS.length-1)/(B.length-1)):0;(TS[t].bt=TS[t].bt||[]).push(bt);});}}
+let cum=0;s.forEach((st,j)=>{if(P&&j>=s.length-2)st.up=P.beats.length;else{st.up=cum;if(st.bt)cum+=st.bt.length;}});
 return s;}
 function show(n){const s=steps[n];if(!s)return;finishAll();board.innerHTML=`<span class="eyebrow">${esc(s.h)} ✍️</span>${s.pre?'<pre id="bw"></pre>':'<p id="bw"></p>'}`;
-const PI=+sel.value,PP=window.PROJECTS&&window.PROJECTS[PI];curDemo=PP?PP.lab:'';if(window.STUDIO){const fs=steps.findIndex(x=>x.act),ls=steps.map(x=>!!x.act).lastIndexOf(true);if(!PP||fs<0||n<fs)STUDIO.state(null,0);else if(n>ls)STUDIO.state(PI,PP.beats.length);else STUDIO.state(PI,s.up||0);}
+const PI=+sel.value,PP=window.PROJECTS&&window.PROJECTS[PI];curDemo=PP?PP.lab:'';if(window.STUDIO){if(PP)STUDIO.state(PI,s.up||0);else STUDIO.state(null,0);const cp=document.querySelector('.pcw-top span');if(cp)cp.textContent='ADN Studio — کمپیوٹر اسکرین';}
 typeInto('b',$$('bw'),s.b,9000);$$('tBar').style.width=Math.round((n+1)/steps.length*100)+'%';}
 function load(){stop();steps=build(+sel.value);si=0;show(0);ans.hidden=true;}
 const API=(localStorage.getItem('adn_ai_endpoint')||'https://adn-academy-api.onrender.com').replace(/\/$/,'');
@@ -43,7 +44,7 @@ const pr=player.play();if(pr&&pr.catch)pr.catch(e=>{$$('tVoice').textContent='�
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function stop(){run=false;tok++;if(window.STUDIO)STUDIO.abort();if(synth)synth.cancel();if(cur){try{cur.pause()}catch(e){}}if(curFin)curFin();finishAll();bot.classList.remove('talk');playB.textContent='▶ شروع';}
 async function play(){if(run)return;if(!steps.length)load();if(si>=steps.length){si=0;}run=true;const t=++tok;playB.textContent='⏸ روکیں';
-while(run&&t===tok&&si<steps.length){const s=steps[si];show(si);prefetch(si+1);const sp=say(s.say);const ac=(s.act&&s.act.length&&window.STUDIO)?STUDIO.animate(s.act):null;await sp;if(ac)await ac;if(!run||t!==tok)return;si++;await wait(600);}
+while(run&&t===tok&&si<steps.length){const s=steps[si];show(si);prefetch(si+1);await say(s.say);if(!run||t!==tok)return;if(s.bt&&window.STUDIO){for(const bt of s.bt){if(!run||t!==tok)return;const cp=document.querySelector('.pcw-top span');if(cp)cp.textContent='ADN Studio — '+bt.b;const ac=STUDIO.animate(bt.acts);await say('اب اسکرین پر عملی طور پر دیکھیں۔ '+bt.say);await ac;}}if(!run||t!==tok)return;si++;await wait(600);}
 if(run&&t===tok){run=false;playB.textContent='▶ دوبارہ';si=steps.length-1;let i=+sel.value;if(!completed.includes(i)){completed.push(i);localStorage.setItem('adn_done',JSON.stringify(completed));updateProgress();renderCards();}}}
 function jump(n){const was=run;stop();si=Math.max(0,Math.min(steps.length-1,n));show(si);if(was)play();}
 playB.onclick=()=>{if(run)stop();else{unlock();play();}};
