@@ -42,25 +42,29 @@ const sc=$$('scr');sc.hidden=!s.demo;if(s.demo){curDemo=s.demo;$$('scrCode').tex
 typeInto('b',$$('bw'),s.b,9000);$$('tBar').style.width=Math.round((n+1)/steps.length*100)+'%';}
 function load(){stop();steps=build(+sel.value);si=0;show(0);ans.hidden=true;}
 const API=(localStorage.getItem('adn_ai_endpoint')||'https://adn-academy-api.onrender.com').replace(/\/$/,'');
-let cur=null,curFin=null,bad=0;const cache=new Map();
+let cur=null,curFin=null,bad=0,lastErr='';const cache=new Map();const player=new Audio();player.preload='auto';
+function unlock(){try{player.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const p=player.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
 function getAudio(text){if(Date.now()<bad)return Promise.resolve(null);if(cache.has(text))return cache.get(text);
-const p=(async()=>{for(let a=0;a<2;a++){try{const c=new AbortController();const to=setTimeout(()=>c.abort(),45000);const r=await fetch(API+'/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text}),signal:c.signal});clearTimeout(to);if(r.ok)return URL.createObjectURL(await r.blob());if(r.status!==429&&r.status!==502)break;}catch(e){}await new Promise(r=>setTimeout(r,4000));}bad=Date.now()+60000;cache.delete(text);return null;})();cache.set(text,p);return p;}
+const p=(async()=>{for(let a=0;a<2;a++){try{const c=new AbortController();const to=setTimeout(()=>c.abort(),50000);const r=await fetch(API+'/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text}),signal:c.signal});clearTimeout(to);if(r.ok)return URL.createObjectURL(await r.blob());lastErr='HTTP '+r.status;if(r.status!==429&&r.status!==502)break;}catch(e){lastErr=(e&&e.name)||'network';}await new Promise(r=>setTimeout(r,4000));}bad=Date.now()+45000;cache.delete(text);return null;})();cache.set(text,p);return p;}
 function prefetch(n){if(steps[n])getAudio(steps[n].say);}
 function say(text){return new Promise(async res=>{let d=false;const fin=()=>{if(d)return;d=true;curFin=null;cur=null;bot.classList.remove('talk');res();};curFin=fin;
+const fb=()=>{if(d)return;bot.classList.add('talk');const v=synth?synth.getVoices().find(x=>/^ur/i.test(x.lang)):null;if(v){const s=new SpeechSynthesisUtterance(text);s.voice=v;s.lang=v.lang;s.rate=.88;s.onend=fin;s.onerror=fin;synth.speak(s);}else setTimeout(fin,Math.max(1800,text.length*75));};
 $$('tVoice').textContent='استاد تیار ہو رہا ہے…';const u=await getAudio(text);if(d)return;
-if(u){$$('tVoice').textContent='آواز: Gemini AI ✓';bot.classList.add('talk');cur=new Audio(u);cur.onended=fin;cur.onerror=fin;cur.play().catch(fin);return;}
-pick();bot.classList.add('talk');if(voice&&synth){const s=new SpeechSynthesisUtterance(text);s.voice=voice;s.lang=voice.lang;s.rate=.88;s.onend=fin;s.onerror=fin;synth.speak(s);}else setTimeout(fin,Math.max(1800,text.length*75));});}
+if(!u){$$('tVoice').textContent='⚠ Gemini آواز نہیں ملی ('+(lastErr||'سرور سویا ہوا')+') — متن کے ساتھ پڑھائی ہو رہی ہے';fb();return;}
+bot.classList.add('talk');cur=player;player.onended=fin;player.onerror=()=>{$$('tVoice').textContent='⚠ آواز فائل چل نہیں سکی';fb();};player.src=u;
+$$('tVoice').textContent='🔊 آواز: Gemini AI';
+const pr=player.play();if(pr&&pr.catch)pr.catch(e=>{$$('tVoice').textContent='⚠ فون نے آواز چلانے کی اجازت نہیں دی ('+(e&&e.name)+')';fb();});});}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function stop(){run=false;tok++;if(synth)synth.cancel();if(cur){try{cur.pause()}catch(e){}}if(curFin)curFin();finishAll();bot.classList.remove('talk');playB.textContent='▶ شروع';}
 async function play(){if(run)return;if(!steps.length)load();if(si>=steps.length){si=0;}run=true;const t=++tok;playB.textContent='⏸ روکیں';
 while(run&&t===tok&&si<steps.length){const s=steps[si];show(si);prefetch(si+1);const sp=say(s.say);if(s.demo)typeInto('c',$$('scrCode'),s.demo,7000);await sp;if(!run||t!==tok)return;if(s.demo){await runDemo(s.demo);if(!run||t!==tok)return;}si++;await wait(600);}
 if(run&&t===tok){run=false;playB.textContent='▶ دوبارہ';si=steps.length-1;let i=+sel.value;if(!completed.includes(i)){completed.push(i);localStorage.setItem('adn_done',JSON.stringify(completed));updateProgress();renderCards();}}}
 function jump(n){const was=run;stop();si=Math.max(0,Math.min(steps.length-1,n));show(si);if(was)play();}
-playB.onclick=()=>run?stop():play();
+playB.onclick=()=>{if(run)stop();else{unlock();play();}};
 $$('tPrev').onclick=()=>jump(si-1);$$('tNext').onclick=()=>jump(si+1);sel.onchange=load;
 async function ask(q){stop();ans.hidden=false;ans.textContent='استاد سوچ رہا ہے…';let a;try{a=await askOnlineTutor(q);}catch(e){a=null;}
 if(!a)a=localTutor(q);ans.textContent=a;await say(a);}
-$$('tAsk').onsubmit=e=>{e.preventDefault();const i=$$('tInput'),q=i.value.trim();if(!q)return;i.value='';ask(q);};
+$$('tAsk').onsubmit=e=>{e.preventDefault();unlock();const i=$$('tInput'),q=i.value.trim();if(!q)return;i.value='';ask(q);};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR){const mic=$$('tMic');mic.hidden=false;mic.onclick=()=>{try{stop();const r=new SR();r.lang='ur-PK';r.onresult=ev=>{const q=ev.results[0][0].transcript;$$('tInput').value=q;ask(q);};r.onerror=()=>{ans.hidden=false;ans.textContent='مائیک سے آواز نہیں سنی جا سکی؛ براہِ کرم لکھ کر پوچھیں۔';};r.start();}catch(e){}};}
 $$('scrOpen').onclick=()=>{stop();$('#codeEditor').value=curDemo;showPage('lab');};
