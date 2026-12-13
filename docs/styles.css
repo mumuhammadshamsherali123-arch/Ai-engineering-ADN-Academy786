@@ -7,3 +7,5 @@
 .chest{animation:pls 2s ease-in-out infinite}.eye{transform-box:fill-box;transform-origin:center;animation:blk 5s infinite}.mouth{transform-box:fill-box;transform-origin:center}.talk .mouth{animation:mth .26s ease-in-out infinite alternate}.talk .arm{animation:wv 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 100%}.talk .head{animation:nod 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
 @keyframes flt{50%{transform:translateY(-8px)}}@keyframes pls{50%{opacity:.45}}@keyframes blk{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}@keyframes mth{from{transform:scaleY(1)}to{transform:scaleY(3)}}@keyframes wv{50%{transform:rotate(-8deg)}}@keyframes nod{50%{transform:rotate(2deg)}}
 @media(max-width:760px){.class-wrap{grid-template-columns:1fr}#robot{max-width:210px}}
+
+.t-name{margin-top:6px;font-weight:700;font-size:20px;color:#e7f1ff;line-height:1.8}.t-name small{display:block;font:600 11px Inter,sans-serif;letter-spacing:1.5px;color:var(--cyan)}
