@@ -13,19 +13,17 @@ const TM={};
 function finishType(slot){const x=TM[slot];if(!x)return;clearInterval(x.t);x.el.textContent=x.text;delete TM[slot];}
 function finishAll(){Object.keys(TM).forEach(finishType);}
 function typeInto(slot,el,text,ms){finishType(slot);el.textContent='';let i=0;const per=Math.max(18,Math.min(55,ms/Math.max(1,text.length)));const x={el,text,t:setInterval(()=>{i++;el.textContent=text.slice(0,i);if(i>=text.length){clearInterval(x.t);delete TM[slot];}},per)};TM[slot]=x;}
-function build(i){const m=modules[i],l=lessons[i],s=[];
-const code=/print\(|=|def /.test(l.example)&&/[a-z]\(/i.test(l.example)&&l.example.includes('\n');
-s.push({h:'آج کا سبق',b:m[0],say:'السلام علیکم! میں آپ کا AI استاد، شمشیر اسلم ہوں۔ آج کا سبق ہے: '+m[0]+'۔'});
-s.push({h:'تعارف',b:l.intro,say:l.intro});
-l.points.forEach((p,k)=>s.push({h:'نکتہ '+(k+1)+' / '+l.points.length,b:p,say:'نکتہ نمبر '+(k+1)+'۔ '+p}));
-s.push({h:'مثال',b:l.example,pre:code,say:code?'اب بورڈ پر دی گئی مثال غور سے دیکھیں اور اسے Python لیب میں خود چلا کر دیکھیں۔':'اب ایک مثال دیکھیں۔ '+l.example});
-s.push({h:'آپ کی مشق',b:l.task,say:'اب آپ کی مشق۔ '+l.task});
-s.push({h:'سوال؟',b:'کیا سبق سمجھ آیا؟ نیچے سوال لکھیں یا بولیں۔',say:'یہ سبق مکمل ہوا۔ اگر کوئی سوال ہو تو نیچے لکھ کر یا بول کر پوچھ لیں۔ شاباش!'});
-const P=window.PROJECTS&&window.PROJECTS[i];if(P){const TS=s.slice(1,s.length-2),B=P.beats;if(B.length>=TS.length){TS.forEach((st,t)=>{const a=Math.floor(t*B.length/TS.length),b=Math.floor((t+1)*B.length/TS.length);if(b>a)st.bt=B.slice(a,b);});}else{B.forEach((bt,b)=>{const t=B.length>1?Math.round(b*(TS.length-1)/(B.length-1)):0;(TS[t].bt=TS[t].bt||[]).push(bt);});}}
-let cum=0;s.forEach((st,j)=>{if(P&&j>=s.length-2)st.up=P.beats.length;else{st.up=cum;if(st.bt)cum+=st.bt.length;}});
+function build(i){const c=window.SYL[i],s=[],n=c.topics.length;
+s.push({h:'آج کا سبق',b:c.title,say:'السلام علیکم! میں آپ کا AI استاد، شمشیر اسلم ہوں۔ آج کا سبق ہے: '+c.title+'۔',up:0});
+s.push({h:'تعارف',b:c.d+'\n\n'+c.topics.map((t,k)=>(k+1)+'. '+t.t).join('\n'),pre:true,say:c.d+' اس باب میں '+n+' موضوعات ہیں۔',up:0});
+c.topics.forEach((t,k)=>{const bt=t.bt.map(x=>c.beats[x]);s.push({h:'موضوع '+(k+1)+' / '+n,b:t.t+' — '+t.s,say:t.s,bt,up:Math.min.apply(null,t.bt)});});
+const all=c.beats.length;
+s.push({h:'آپ کی مشق',b:c.task,say:'اب آپ کی مشق۔ '+c.task,up:all});
+s.push({h:'سوال؟',b:'کیا سبق سمجھ آیا؟ نیچے سوال لکھیں یا بولیں۔',say:'یہ سبق مکمل ہوا۔ اگر کوئی سوال ہو تو نیچے لکھ کر یا بول کر پوچھ لیں۔ شاباش!',up:all});
 return s;}
 function show(n){const s=steps[n];if(!s)return;finishAll();board.innerHTML=`<span class="eyebrow">${esc(s.h)} ✍️</span>${s.pre?'<pre id="bw"></pre>':'<p id="bw"></p>'}`;
-const PI=+sel.value,PP=window.PROJECTS&&window.PROJECTS[PI];curDemo=PP?PP.lab:'';if(window.STUDIO){if(PP)STUDIO.state(PI,s.up||0);else STUDIO.state(null,0);const cp=document.querySelector('.pcw-top span');if(cp)cp.textContent='ADN Studio — کمپیوٹر اسکرین';}
+curDemo='';const sb=$$('scrOpen');if(sb)sb.hidden=true;
+if(window.STUDIO){STUDIO.state(+sel.value,s.up||0);const cp=document.querySelector('.pcw-top span');if(cp)cp.textContent='ADN Studio — کمپیوٹر اسکرین';}
 typeInto('b',$$('bw'),s.b,9000);$$('tBar').style.width=Math.round((n+1)/steps.length*100)+'%';}
 function load(){stop();steps=build(+sel.value);si=0;show(0);ans.hidden=true;}
 const API=(localStorage.getItem('adn_ai_endpoint')||'https://adn-academy-api.onrender.com').replace(/\/$/,'');
